@@ -132,8 +132,8 @@
   document.body.appendChild(guide);
   function update(){guide.classList.toggle('active',innerHeight>innerWidth);}
   guide.querySelector('button').addEventListener('click',function(){
-   document.getElementById('rotate-help').textContent='請開啟手機的自動旋轉，再將手機轉為橫屏。';
-   try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}catch(e){}
+   if(window.LiezuFullscreen)window.LiezuFullscreen.enter();
+   document.getElementById('rotate-help').textContent='若無法自動切換，請開啟自動旋轉並轉動手機。';
    update();
   });
   addEventListener('resize',update);addEventListener('orientationchange',update);
@@ -153,6 +153,7 @@
 <body>
 	<div id="boot-screen" role="status" aria-live="polite"><div class="boot-card"><strong>裂祖裂宗</strong><p id="boot-message">正在載入宗祠…</p><progress id="boot-progress"></progress><div id="boot-actions" hidden><button id="boot-retry" type="button">重新載入</button> <button id="boot-safe" type="button">使用相容模式</button></div></div></div>
 	<script src="mobile-boot6.js"></script>
+	<script src="mobile-fullscreen7.js"></script>
 	<canvas id='canvas'>
 		HTML5 canvas appears to be unsupported in the current browser.<br />
 		Please try updating or use a different browser.
