@@ -2,7 +2,7 @@
 <html xmlns='http://www.w3.org/1999/xhtml' lang='' xml:lang=''>
 <head>
 	<meta charset='utf-8' />
-	<meta name='viewport' content='width=device-width, user-scalable=no' />
+	<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no' />
 	<title>裂祖裂宗</title>
 	<style type='text/css'>
 
@@ -115,6 +115,39 @@
 <link id='-gd-engine-icon' rel='icon' type='image/png' href='favicon-liezu.png' />
 <link rel='apple-touch-icon' href='index.apple-touch-icon.png'/>
 
+<style>
+#rotate-guide{display:none;position:fixed;inset:0;z-index:99999;background:#21130e;color:#f0d39b;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-family:serif;touch-action:manipulation}
+#rotate-guide.active{display:flex}
+#rotate-guide button{background:#49291c;color:#f0d39b;border:1px solid #ba8b4b;border-radius:6px;padding:12px 24px;font:inherit;font-size:18px;cursor:pointer}
+#rotate-guide .rotate-symbol{font-size:48px;margin-bottom:12px}
+</style>
+<script>
+(function(){
+ function init(){
+  var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches);
+  if(!mobile)return;
+  var guide=document.createElement('div');
+  guide.id='rotate-guide';guide.setAttribute('role','dialog');guide.setAttribute('aria-label','橫屏遊玩');
+  guide.innerHTML='<div><div class="rotate-symbol" aria-hidden="true">↻</div><h2>請將手機轉為橫屏</h2><p>橫屏可完整顯示供桌與牌位。</p><button type="button">切換橫屏</button><p id="rotate-help">若無法自動切換，請開啟自動旋轉並轉動手機。</p></div>';
+  document.body.appendChild(guide);
+  function update(){guide.classList.toggle('active',innerHeight>innerWidth);}
+  guide.querySelector('button').addEventListener('click',async function(){
+   try{
+    var el=document.documentElement;
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+     if(el.requestFullscreen)await el.requestFullscreen();
+     else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    }
+   }catch(e){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){}
+   update();
+  });
+  addEventListener('resize',update);addEventListener('orientationchange',update);
+  document.addEventListener('fullscreenchange',update);update();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </head>
 <body>
 	<canvas id='canvas'>
